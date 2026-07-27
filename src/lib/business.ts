@@ -17,6 +17,8 @@ export const BUSINESS = {
     street: 'Shop no 8, M Block Basement, Aparna Cyberzon',
     locality: 'Nallagandla',
     city: 'Hyderabad',
+    /** Schema.org addressRegion expects the state, not the city */
+    state: 'Telangana',
     pincode: '500019',
     /** Full single-line version for display */
     full: 'Shop no 8, M Block Basement, Aparna Cyberzon, Nallagandla, Hyderabad - 500019',
@@ -30,9 +32,14 @@ export const BUSINESS = {
     closes: '17:00',
   },
 
+  /**
+   * Shop location. Approximate pin for Aparna Cyberzon, Nallagandla.
+   * TODO: replace with the exact lat/long from the Google Business Profile
+   * listing once it is live (right-click the pin in Google Maps -> copy coords).
+   */
   geo: {
-    latitude: 17.385,
-    longitude: 78.4867,
+    latitude: 17.4856,
+    longitude: 78.3086,
   },
 
   delivery: {

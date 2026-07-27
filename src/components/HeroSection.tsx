@@ -45,15 +45,27 @@ export default function HeroSection() {
           />
         </motion.div>
 
+        {/*
+          The visible hero line is brand copy, not an entity description. Search
+          engines and AI extractors read the H1 first, so the H1 carries the
+          "who / what / where" and is visually hidden; the brand line below it
+          renders exactly as before.
+        */}
+        <h1 className="sr-only">
+          Love, Amy&apos;s Bakery &mdash; eggless home bakery in Nallagandla,
+          Hyderabad. Custom cakes, cheesecakes, Korean cream cheese buns,
+          bombolinis, sourdough and pastries, baked fresh to order.
+        </h1>
+
         {/* Tagline */}
-        <motion.h1
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-4xl md:text-6xl font-bold text-brand-deep mb-4"
         >
           Freshly baked with love
-        </motion.h1>
+        </motion.p>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

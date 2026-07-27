@@ -4,7 +4,7 @@
   functions = "netlify/functions"
 
 [build.environment]
-  NEXT_PUBLIC_SITE_URL = "https://loveamys.netlify.app"
+  NEXT_PUBLIC_SITE_URL = "https://www.loveamys.shop"
 
 # Environment variables should be set in the Netlify dashboard:
 # - SENDGRID_API_KEY: Your SendGrid API key

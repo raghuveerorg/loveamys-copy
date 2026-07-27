@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import { BUSINESS } from '@/lib/business';
 import { SITE_URL } from '@/lib/config';
 
@@ -7,7 +6,7 @@ export default function StructuredData() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'LocalBusiness',
+        '@type': ['Bakery', 'LocalBusiness'],
         '@id': `${SITE_URL}/#localbusiness`,
         name: BUSINESS.name,
         description:
@@ -19,7 +18,7 @@ export default function StructuredData() {
           '@type': 'PostalAddress',
           streetAddress: BUSINESS.address.street,
           addressLocality: BUSINESS.address.locality,
-          addressRegion: BUSINESS.address.city,
+          addressRegion: BUSINESS.address.state,
           addressCountry: 'IN',
           postalCode: BUSINESS.address.pincode,
         },
@@ -36,13 +35,10 @@ export default function StructuredData() {
             closes: BUSINESS.hours.closes,
           },
         ],
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '5',
-          reviewCount: '5',
-          bestRating: '5',
-          worstRating: '1',
-        },
+        // NOTE: no aggregateRating here on purpose. Google's structured data
+        // policy disallows self-serving ratings, and a self-declared 5.0 is a
+        // weak trust signal. Once the Google Business Profile has real reviews,
+        // Google sources the rating itself.
         priceRange: '₹₹',
         paymentAccepted: ['Cash', 'UPI', 'Bank Transfer'],
         currenciesAccepted: 'INR',
@@ -51,9 +47,9 @@ export default function StructuredData() {
           '@type': 'OfferCatalog',
           name: 'Bakery Menu',
           itemListElement: [
-            { '@type': 'Offer', itemOffered: { '@type': 'FoodEstablishment', name: 'Custom Cakes', description: 'Fresh custom cakes for all occasions' } },
-            { '@type': 'Offer', itemOffered: { '@type': 'FoodEstablishment', name: 'Pastries',     description: 'Fresh pastries and desserts' } },
-            { '@type': 'Offer', itemOffered: { '@type': 'FoodEstablishment', name: 'Bread',        description: 'Fresh bread and baked goods' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'MenuItem', name: 'Custom Cakes', description: 'Fresh custom cakes for all occasions, eggless options available' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'MenuItem', name: 'Pastries',     description: 'Fresh pastries and desserts, eggless options available' } },
+            { '@type': 'Offer', itemOffered: { '@type': 'MenuItem', name: 'Bread',        description: 'Fresh sourdough, shokupan and whole wheat bread' } },
           ],
         },
         sameAs: Object.values(BUSINESS.social),
@@ -91,22 +87,25 @@ export default function StructuredData() {
               '@type': 'MenuSection',
               name: 'Cakes',
               hasMenuItem: [
-                { '@type': 'MenuItem', name: 'Classic Vanilla Cake', description: 'Fresh vanilla cake made to order', offers: { '@type': 'Offer', price: 'Contact for pricing', priceCurrency: 'INR' } },
-                { '@type': 'MenuItem', name: 'Chocolate Cake',       description: 'Rich chocolate cake made to order', offers: { '@type': 'Offer', price: 'Contact for pricing', priceCurrency: 'INR' } },
+                // TODO: add `offers` with a numeric `price` once pricing is published.
+                // schema.org requires price to be a number - 'Contact for pricing'
+                // is invalid and causes the offer to be dropped entirely.
+                { '@type': 'MenuItem', name: 'Classic Vanilla Cake', description: 'Fresh vanilla cake made to order, eggless available' },
+                { '@type': 'MenuItem', name: 'Chocolate Cake',       description: 'Rich chocolate cake made to order, eggless available' },
               ],
             },
             {
               '@type': 'MenuSection',
               name: 'Cheesecakes',
               hasMenuItem: [
-                { '@type': 'MenuItem', name: 'Plain Cheesecake', description: 'Classic New York style cheesecake', offers: { '@type': 'Offer', price: 'Contact for pricing', priceCurrency: 'INR' } },
+                { '@type': 'MenuItem', name: 'Plain Cheesecake', description: 'Classic New York style cheesecake, eggless available' },
               ],
             },
             {
               '@type': 'MenuSection',
               name: 'Breads',
               hasMenuItem: [
-                { '@type': 'MenuItem', name: 'Sourdough Bread', description: 'Fresh sourdough bread', offers: { '@type': 'Offer', price: 'Contact for pricing', priceCurrency: 'INR' } },
+                { '@type': 'MenuItem', name: 'Sourdough Bread', description: 'Naturally leavened fresh sourdough bread' },
               ],
             },
           ],
@@ -144,9 +143,11 @@ export default function StructuredData() {
     ],
   };
 
+  // Rendered as a plain <script> (not next/script) so the JSON-LD is present in
+  // the static HTML. AI crawlers (GPTBot, ClaudeBot, PerplexityBot, CCBot) do not
+  // execute JavaScript, so a client-injected script is invisible to them.
   return (
-    <Script
-      id="structured-data"
+    <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
     />
