@@ -4,8 +4,20 @@ import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaWhatsapp } from 'react-icons/fa';
 import LoadingSpinner from './LoadingSpinner';
+import Link from 'next/link';
 import { menuCategories, type MenuItem } from '@/data/menu';
+import { productPages } from '@/data/products';
 import { BUSINESS } from '@/lib/business';
+
+/**
+ * Which menu categories have a dedicated page, keyed by category id.
+ *
+ * Derived from products.ts rather than hardcoded, so adding a product page
+ * automatically links it from the menu — there is no second list to update.
+ */
+const PAGE_BY_CATEGORY = Object.fromEntries(
+  productPages.map((p) => [p.flavourCategoryId, p])
+);
 
 export default function MenuSection() {
   const [activeCategory, setActiveCategory] = useState(menuCategories[0].id);
@@ -226,6 +238,47 @@ export default function MenuSection() {
           {/* Category description */}
           {currentCategory?.description && (
             <p className="text-sm text-brand-primary mb-6 font-medium">{currentCategory.description}</p>
+          )}
+
+          {/*
+            Links from the menu into the product pages.
+            The menu is where someone is already looking at the item, so it is the
+            most useful place to link — and it was previously the only part of the
+            site with no links at all.
+
+            The "all" branch renders every link. That matters beyond convenience:
+            "all" is the default state, so these links are present in the
+            prerendered HTML where crawlers can follow them. Category-specific
+            links only appear after a click, so they cannot be relied on for that.
+          */}
+          {activeCategory === 'all' ? (
+            <div className="mb-8">
+              <p className="text-sm text-brand-dark mb-3">Read more about what we bake:</p>
+              <ul className="flex flex-wrap justify-center gap-2">
+                {productPages.map((page) => (
+                  <li key={page.slug}>
+                    <Link
+                      href={`/${page.slug}/`}
+                      className="inline-block bg-white text-brand-deep rounded-full px-4 py-2 text-sm font-medium shadow-sm hover:text-brand-primary hover:shadow transition-all"
+                    >
+                      {page.navLabel}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            PAGE_BY_CATEGORY[activeCategory] && (
+              <div className="mb-8">
+                <Link
+                  href={`/${PAGE_BY_CATEGORY[activeCategory].slug}/`}
+                  className="inline-flex items-center gap-2 bg-white text-brand-deep rounded-full px-5 py-2.5 text-sm font-medium shadow-sm hover:text-brand-primary hover:shadow transition-all"
+                >
+                  More about {PAGE_BY_CATEGORY[activeCategory].navLabel}
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
+            )
           )}
 
           {/* Menu Items Grid */}
