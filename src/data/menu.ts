@@ -1,5 +1,5 @@
 /**
- * Menu data for Love, Amy's Bakery.
+ * Menu data for Love, Amy's.
  * Edit here to add, rename, or remove items — no component changes needed.
  */
 

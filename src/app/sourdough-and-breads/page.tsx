@@ -7,7 +7,7 @@ const SLUG = 'sourdough-and-breads';
 const page = getProductPage(SLUG)!;
 
 export const metadata: Metadata = {
-  // `absolute` because the root layout applies a "%s | Love, Amy's Bakery"
+  // `absolute` because the root layout applies a "%s | Love, Amy's"
   // template, and these titles already carry the brand context they need.
   title: { absolute: page.metaTitle },
   description: page.metaDescription,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: page.metaTitle,
     description: page.metaDescription,
     url: `${SITE_URL}/${SLUG}/`,
-    siteName: "Love, Amy's Bakery",
+    siteName: "Love, Amy's",
     locale: 'en_IN',
     type: 'article',
   },

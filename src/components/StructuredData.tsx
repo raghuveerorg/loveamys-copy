@@ -9,6 +9,7 @@ export default function StructuredData() {
         '@type': ['Bakery', 'LocalBusiness'],
         '@id': `${SITE_URL}/#localbusiness`,
         name: BUSINESS.name,
+        alternateName: BUSINESS.alternateName,
         description:
           'Best home bakery in Nallagandla, Hyderabad. Fresh cakes, pastries, bread, and desserts made with love. Free delivery above ₹1000.',
         url: SITE_URL,
@@ -52,7 +53,11 @@ export default function StructuredData() {
             { '@type': 'Offer', itemOffered: { '@type': 'MenuItem', name: 'Bread',        description: 'Fresh sourdough, shokupan and whole wheat bread' } },
           ],
         },
-        sameAs: Object.values(BUSINESS.social),
+        // Linking the site to the Google Business Profile is what tells search
+        // engines and AI systems that the website and the Maps listing are one
+        // entity rather than two unrelated things.
+        sameAs: [...Object.values(BUSINESS.social), BUSINESS.googleBusinessProfile],
+        hasMap: BUSINESS.googleBusinessProfile,
         image: [
           `${SITE_URL}/images/loveamys-logo.png`,
           `${SITE_URL}/images/amy-ghibli.png`,
@@ -80,7 +85,7 @@ export default function StructuredData() {
         currenciesAccepted: 'INR',
         hasMenu: {
           '@type': 'Menu',
-          name: "Love Amy's Bakery Menu",
+          name: `${BUSINESS.name} Menu`,
           url: `${SITE_URL}/#menu`,
           hasMenuSection: [
             {
@@ -131,6 +136,7 @@ export default function StructuredData() {
         '@type': 'Organization',
         '@id': `${SITE_URL}/#organization`,
         name: BUSINESS.name,
+        alternateName: BUSINESS.alternateName,
         url: SITE_URL,
         logo: {
           '@type': 'ImageObject',
@@ -138,7 +144,7 @@ export default function StructuredData() {
           width: 1000,
           height: 680,
         },
-        sameAs: Object.values(BUSINESS.social),
+        sameAs: [...Object.values(BUSINESS.social), BUSINESS.googleBusinessProfile],
       },
     ],
   };

@@ -37,7 +37,7 @@ export default function HeroSection() {
         >
           <Image
             src="/images/loveamys-logo-tight.png"
-            alt="Love Amy's Bakery Logo"
+            alt="Love, Amy's logo"
             width={753}
             height={380}
             className="mx-auto w-full max-w-sm sm:max-w-md md:max-w-lg"
@@ -52,7 +52,7 @@ export default function HeroSection() {
           renders exactly as before.
         */}
         <h1 className="sr-only">
-          Love, Amy&apos;s Bakery &mdash; eggless home bakery in Nallagandla,
+          Love, Amy&apos;s &mdash; eggless home bakery in Nallagandla,
           Hyderabad. Custom cakes, cheesecakes, Korean cream cheese buns,
           bombolinis, sourdough and pastries, baked fresh to order.
         </h1>

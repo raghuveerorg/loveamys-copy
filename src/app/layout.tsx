@@ -21,8 +21,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Love, Amy's Bakery | Home Bakery in Nallagandla, Hyderabad",
-    template: "%s | Love, Amy's Bakery"
+    default: "Love, Amy's | Home Bakery in Nallagandla, Hyderabad",
+    template: "%s | Love, Amy's"
   },
   description: "Best home bakery in Nallagandla, Hyderabad. Custom cakes, cheesecakes, Korean buns & pastries, baked fresh to order. Free delivery above ₹1000. Order on WhatsApp.",
   keywords: [
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
     "FSSAI registered bakery", "Hyderabad bakery", "Nallagandla bakery",
     "fresh baked goods", "homemade cakes", "bakery delivery"
   ],
-  authors: [{ name: "Love, Amy's Bakery", url: SITE_URL }],
-  creator: "Love, Amy's Bakery",
-  publisher: "Love, Amy's Bakery",
+  authors: [{ name: "Love, Amy's", url: SITE_URL }],
+  creator: "Love, Amy's",
+  publisher: "Love, Amy's",
   category: "Food & Beverage",
   classification: "Bakery",
   formatDetection: {
@@ -48,16 +48,16 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: "Love, Amy's Bakery | Home Bakery in Nallagandla, Hyderabad",
+    title: "Love, Amy's | Home Bakery in Nallagandla, Hyderabad",
     description: "Best home bakery in Nallagandla, Hyderabad. Fresh cakes, pastries, bread, and desserts made with love. Free delivery above ₹1000. FSSAI registered bakery.",
     url: SITE_URL,
-    siteName: "Love, Amy's Bakery",
+    siteName: "Love, Amy's",
     images: [
       {
         url: '/images/gallery/chocolate-cake.jpg',
         width: 1200,
         height: 630,
-        alt: "Fresh chocolate cake from Love Amy's Bakery, Nallagandla Hyderabad",
+        alt: "Fresh chocolate cake from Love, Amy's in Nallagandla, Hyderabad",
         type: 'image/jpeg',
       }
     ],
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Love, Amy's Bakery | Home Bakery in Nallagandla, Hyderabad",
+    title: "Love, Amy's | Home Bakery in Nallagandla, Hyderabad",
     description: "Best home bakery in Nallagandla, Hyderabad. Fresh cakes, pastries, bread, and desserts made with love. Free delivery above ₹1000.",
     images: ['/images/gallery/chocolate-cake.jpg'],
     creator: '@loveamysbakes',
@@ -101,7 +101,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: "Love, Amy's Bakery",
+    title: "Love, Amy's",
     startupImage: [
       {
         url: '/images/loveamys-logo.png',
@@ -113,8 +113,8 @@ export const metadata: Metadata = {
     'mobile-web-app-capable': 'yes',
     'apple-mobile-web-app-capable': 'yes',
     'apple-mobile-web-app-status-bar-style': 'default',
-    'apple-mobile-web-app-title': "Love, Amy's Bakery",
-    'application-name': "Love, Amy's Bakery",
+    'apple-mobile-web-app-title': "Love, Amy's",
+    'application-name': "Love, Amy's",
     'msapplication-TileColor': '#A07850',
     'theme-color': '#A07850',
   },
