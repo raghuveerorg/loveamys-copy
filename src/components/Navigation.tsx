@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 
 export default function Navigation() {
@@ -9,9 +10,17 @@ export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
+  // The nav is anchor-based, which only works on the homepage. On the product
+  // pages the target sections do not exist, so links have to point back at the
+  // homepage anchor and navigate normally instead of being intercepted.
+  const pathname = usePathname();
+  const isHome = pathname === '/';
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+
+      if (!isHome) return;
 
       const sections = ['home', 'about', 'gallery', 'menu', 'testimonials'];
       const scrollPosition = window.scrollY + 100;
@@ -27,28 +36,44 @@ export default function Navigation() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isHome]);
 
-  const navLinks = [
-    { href: '#home', label: 'Home', id: 'home' },
-    { href: '#about', label: 'About', id: 'about' },
-    { href: '#gallery', label: 'Gallery', id: 'gallery' },
-    { href: '#menu', label: 'Menu', id: 'menu' },
-    { href: '#testimonials', label: 'Reviews', id: 'testimonials' }
-  ];
-
-  const handleSmoothScroll = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    setIsMobileMenuOpen(false);
+  const sectionIds = ['home', 'about', 'gallery', 'menu', 'testimonials'] as const;
+  const labels: Record<string, string> = {
+    home: 'Home',
+    about: 'About',
+    gallery: 'Gallery',
+    menu: 'Menu',
+    testimonials: 'Reviews',
   };
 
-  const handleKeyDown = (event: React.KeyboardEvent, href: string) => {
+  // On the homepage: '#menu' (intercepted, smooth-scrolled).
+  // Anywhere else:   '/#menu' (a real navigation back to the homepage).
+  const hrefFor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+
+  const navLinks = sectionIds.map((id) => ({
+    href: hrefFor(id),
+    label: labels[id],
+    id,
+  }));
+
+  /** Returns true if the click was handled here and the browser should not navigate. */
+  const handleSmoothScroll = (id: string) => {
+    setIsMobileMenuOpen(false);
+    if (!isHome) return false;
+    const element = document.querySelector(`#${id}`);
+    if (!element) return false;
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return true;
+  };
+
+  const handleNavClick = (event: React.MouseEvent, id: string) => {
+    if (handleSmoothScroll(id)) event.preventDefault();
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent, id: string) => {
     if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      handleSmoothScroll(href);
+      if (handleSmoothScroll(id)) event.preventDefault();
     }
   };
 
@@ -64,12 +89,12 @@ export default function Navigation() {
         <div className="flex justify-between items-center">
           {/* Brand Logo */}
           <motion.a
-            href="#home"
+            href={hrefFor('home')}
             className="flex items-center gap-2"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={(e: React.MouseEvent) => { e.preventDefault(); handleSmoothScroll('#home'); }}
-            onKeyDown={(e: React.KeyboardEvent) => handleKeyDown(e, '#home')}
+            onClick={(e: React.MouseEvent) => handleNavClick(e, 'home')}
+            onKeyDown={(e: React.KeyboardEvent) => handleKeyDown(e, 'home')}
             tabIndex={0}
             aria-label="Go to home section"
           >
@@ -105,8 +130,8 @@ export default function Navigation() {
                 }`}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={(e: React.MouseEvent) => { e.preventDefault(); handleSmoothScroll(link.href); }}
-                onKeyDown={(e: React.KeyboardEvent) => handleKeyDown(e, link.href)}
+                onClick={(e: React.MouseEvent) => handleNavClick(e, link.id)}
+                onKeyDown={(e: React.KeyboardEvent) => handleKeyDown(e, link.id)}
                 tabIndex={0}
                 role="menuitem"
                 aria-current={activeSection === link.id ? 'page' : undefined}
@@ -164,8 +189,8 @@ export default function Navigation() {
                       : 'text-gray-900 hover:text-brand-primary hover:bg-brand-light'
                   }`}
                   whileHover={{ x: 10 }}
-                  onClick={(e: React.MouseEvent) => { e.preventDefault(); handleSmoothScroll(link.href); }}
-                  onKeyDown={(e: React.KeyboardEvent) => handleKeyDown(e, link.href)}
+                  onClick={(e: React.MouseEvent) => handleNavClick(e, link.id)}
+                  onKeyDown={(e: React.KeyboardEvent) => handleKeyDown(e, link.id)}
                   tabIndex={0}
                   role="menuitem"
                   aria-current={activeSection === link.id ? 'page' : undefined}

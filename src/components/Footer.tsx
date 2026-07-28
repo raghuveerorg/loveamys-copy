@@ -1,6 +1,8 @@
 // Server component — no 'use client' needed (no hooks, no interactivity)
+import Link from 'next/link';
 import { FaInstagram, FaFacebook, FaYoutube, FaTwitter, FaWhatsapp } from 'react-icons/fa';
 import { BUSINESS } from '@/lib/business';
+import { productPages } from '@/data/products';
 import type { ComponentType } from 'react';
 
 type FaIcon = ComponentType<{ className?: string }>;
@@ -17,7 +19,7 @@ export default function Footer() {
   return (
     <footer className="bg-brand-deep text-white py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
 
           {/* Brand + Social */}
           <div>
@@ -48,6 +50,24 @@ export default function Footer() {
               Hours: {BUSINESS.hours.display}<br />
               Address: {BUSINESS.address.full}
             </p>
+          </div>
+
+          {/* Specialities — site-wide internal links to the product pages, so every
+              page (including the homepage) links into them. */}
+          <div>
+            <h3 className="text-xl font-bold mb-4">Our Specialities</h3>
+            <ul className="space-y-2">
+              {productPages.map((page) => (
+                <li key={page.slug}>
+                  <Link
+                    href={`/${page.slug}/`}
+                    className="text-brand-gold hover:text-white transition-colors"
+                  >
+                    {page.navLabel}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Delivery */}
