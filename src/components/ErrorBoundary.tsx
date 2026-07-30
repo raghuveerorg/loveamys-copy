@@ -56,7 +56,7 @@ export default class ErrorBoundary extends Component<Props, State> {
             </p>
             <motion.button
               onClick={() => window.location.reload()}
-              className="bg-brand-primary text-white px-6 py-3 rounded-full font-medium hover:bg-brand-dark transition-colors"
+              className="bg-brand-action text-white px-6 py-3 rounded-full font-medium min-h-[48px] hover:bg-brand-deep transition-colors"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

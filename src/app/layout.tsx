@@ -1,14 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import StructuredData from '@/components/StructuredData';
 import BackToTop from '@/components/BackToTop';
+import StickyOrderBar from '@/components/StickyOrderBar';
 import { SITE_URL } from '@/lib/config';
 
+/** Body and UI. */
 const inter = Inter({
   subsets: ["latin"],
   display: 'swap',
   preload: true,
+  variable: '--font-body',
+});
+
+/**
+ * Headings and the wordmark. Fraunces is a variable serif with SOFT and WONK
+ * axes, which is what lets it read warm and handmade rather than like the
+ * default sans every SaaS landing page uses. Axis values are applied in
+ * globals.css on `.font-display`.
+ */
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  display: 'swap',
+  preload: true,
+  variable: '--font-display',
+  axes: ['SOFT', 'WONK', 'opsz'],
 });
 
 export const viewport: Viewport = {
@@ -126,13 +143,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`scroll-smooth ${inter.variable} ${fraunces.variable}`}>
       <head>
         <StructuredData />
       </head>
-      <body className={`${inter.className} bg-white text-gray-900 antialiased`}>
+      <body className="font-sans bg-brand-cream text-brand-dark antialiased">
         {children}
         <BackToTop />
+        <StickyOrderBar />
       </body>
     </html>
   );

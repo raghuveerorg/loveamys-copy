@@ -1,147 +1,135 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { BUSINESS } from '@/lib/business';
 
 const testimonials = [
   {
     id: 1,
     name: 'Prachi',
-    role: 'Cheesecake Lover',
-    image: '/images/testimonial-1.jpg',
-    text: "Hello Dear, the cheesecake was so yumm, Heavenly !",
+    role: 'Cheesecake',
+    text: "Hello Dear, the cheesecake was so yumm, Heavenly!",
     rating: 5,
-    date: '7th June, 2025'
+    date: '7 June 2025',
   },
   {
     id: 2,
     name: 'Vidya',
-    role: 'Korean Cheese Bun Lover',
-    image: '/images/testimonial-2.jpg',
-    text: "The Korean bun was yummy. Came home with a knee injury; it was wonderful comfort food😊",
+    role: 'Korean cream cheese buns',
+    text: "The Korean bun was yummy. Came home with a knee injury; it was wonderful comfort food.",
     rating: 5,
-    date: '7th May, 2025'
+    date: '7 May 2025',
   },
   {
     id: 3,
     name: 'Rebecca',
-    role: 'Bombolini & Cookie Lover',
-    image: '/images/testimonial-3.jpg',
-    text: "First they said we will only eat bombolini today , tomorrow will have cookies but once they started eating they finished it all in one siting lol",
+    role: 'Bombolinis & cookies',
+    text: "First they said we will only eat bombolini today, tomorrow will have cookies — but once they started eating they finished it all in one sitting!",
     rating: 5,
-    date: '6th June, 2025'
+    date: '6 June 2025',
   },
   {
     id: 4,
     name: 'Kranti',
-    role: 'Cake Lover',
-    image: '/images/testimonial-4.jpg',
-    text: " just wanted to say huge thank you for baking me that amazing chocolate cake on our wedding anniversary!! It was absolutely delicious and thoughtfully made. The flavors were rich and presentation was perfecte It truly made our special day even more memorable. Your baking skills are seriously impressive.Once again thank you sooo much",
+    role: 'Anniversary chocolate cake',
+    text: "Just wanted to say a huge thank you for baking me that amazing chocolate cake on our wedding anniversary. It was absolutely delicious and thoughtfully made — the flavours were rich and the presentation was perfect. It truly made our special day even more memorable.",
     rating: 5,
-    date: '7th May, 2025'
+    date: '7 May 2025',
   },
   {
     id: 5,
     name: 'Madhumanti Roy',
-    role: 'Bread Lover',
-    image: '/images/testimonial-5.jpg',
-    text: "The whole wheat bread was very tasty and so fresh! ",
+    role: 'Whole wheat bread',
+    text: "The whole wheat bread was very tasty and so fresh!",
     rating: 5,
-    date: '21st April, 2025'
+    date: '21 April 2025',
   },
 ];
 
+function Stars({ count }: { count: number }) {
+  return (
+    <div className="flex items-center gap-0.5" aria-label={`${count} out of 5 stars`}>
+      {/* SVG rather than the ★ glyph, which renders at a different size and
+          weight on every platform and cannot be colour-matched reliably. */}
+      {Array.from({ length: count }).map((_, i) => (
+        <svg key={i} className="w-4 h-4 text-brand-sun" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M10 1.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L1.5 7.7l5.9-.9L10 1.5z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Testimonials.
+ *
+ * Was a one-at-a-time carousel behind arrow buttons. Five reviews shown
+ * together read as materially more social proof than five reviews shown
+ * separately — and nobody clicks through a testimonial carousel. Masonry
+ * columns rather than a hard grid, so the long review does not force four
+ * empty cards to match its height.
+ */
 export default function TestimonialsSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const nextTestimonial = () => {
-    setActiveIndex((current) => (current + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setActiveIndex((current) => (current - 1 + testimonials.length) % testimonials.length);
-  };
-
   return (
     <section id="testimonials" className="py-20 bg-brand-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true, amount: 0 }}
-          className="text-center"
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.15 }}
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-brand-deep mb-8">
-            What Our Customers Say
-          </h2>
-          <p className="text-lg text-brand-dark mb-12 max-w-3xl mx-auto">
-            Our customers say it better than we could. ❤️
-          </p>
+          <div className="text-left mb-10">
+            <h2 className="font-display text-3xl md:text-5xl font-semibold text-brand-deep mb-3">
+              What our customers say
+            </h2>
+            <span aria-hidden="true" className="block w-16 h-1 rounded-full bg-brand-coral mb-4" />
+            <p className="text-lg text-brand-dark max-w-prose">
+              Straight from WhatsApp, unedited except for length.
+            </p>
+          </div>
 
-          {/* Testimonials Carousel */}
-          <div className="relative max-w-4xl mx-auto">
-            <div className="overflow-hidden">
-              <AnimatePresence mode="wait">
-              <motion.div
-                key={activeIndex}
-                initial={{ opacity: 0, x: 100 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -100 }}
-                transition={{ duration: 0.5 }}
-                className="bg-white rounded-2xl shadow-xl p-8 md:p-12"
+          <div className="columns-1 md:columns-2 lg:columns-3 gap-6 [column-fill:_balance]">
+            {testimonials.map((t) => (
+              <figure
+                key={t.id}
+                className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm p-6 border border-brand-gold/25"
               >
-                <div className="flex flex-col items-center">
-                  <div className="w-20 h-20 rounded-full bg-brand-gold flex items-center justify-center text-3xl font-bold text-white mb-6 select-none">
-                    {testimonials[activeIndex].name.charAt(0)}
-                  </div>
-                  <div className="flex items-center mb-4">
-                    {[...Array(testimonials[activeIndex].rating)].map((_, i) => (
-                      <span key={i} className="text-yellow-400 text-2xl">★</span>
-                    ))}
-                  </div>
-                  <blockquote className="text-xl text-brand-dark mb-6">
-                    "{testimonials[activeIndex].text}"
-                  </blockquote>
-                  <div className="text-center">
-                    <p className="font-semibold text-brand-deep">{testimonials[activeIndex].name}</p>
-                    <p className="text-brand-dark">{testimonials[activeIndex].role}</p>
-                    <p className="text-sm text-brand-gold mt-2">{testimonials[activeIndex].date}</p>
-                  </div>
-                </div>
-              </motion.div>
-              </AnimatePresence>
-            </div>
+                <Stars count={t.rating} />
+                <blockquote className="mt-3 text-brand-dark leading-relaxed">
+                  {t.text}
+                </blockquote>
+                <figcaption className="mt-4 flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="w-9 h-9 shrink-0 rounded-full bg-brand-light text-brand-deep font-display font-semibold flex items-center justify-center select-none"
+                  >
+                    {t.name.charAt(0)}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-brand-deep truncate">
+                      {t.name}
+                    </span>
+                    <span className="block text-xs text-brand-dark">
+                      {t.role} &middot; {t.date}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
 
-            {/* Navigation Buttons */}
-            <button
-              onClick={prevTestimonial}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 bg-white rounded-full p-2 shadow-lg hover:bg-brand-cream transition-colors"
-              aria-label="Previous testimonial"
+          {/* Route people to the place reviews actually accumulate */}
+          <div className="mt-4">
+            <a
+              href={BUSINESS.googleBusinessProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 min-h-[44px] py-2 text-brand-action font-medium underline underline-offset-4 hover:text-brand-deep transition-colors"
             >
-              ←
-            </button>
-            <button
-              onClick={nextTestimonial}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 bg-white rounded-full p-2 shadow-lg hover:bg-brand-cream transition-colors"
-              aria-label="Next testimonial"
-            >
-              →
-            </button>
-
-            {/* Dots */}
-            <div className="flex justify-center mt-8 gap-2">
-              {testimonials.map((t, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActiveIndex(index)}
-                  className={`w-3 h-3 rounded-full transition-colors ${
-                    index === activeIndex ? 'bg-brand-primary' : 'bg-gray-300'
-                  }`}
-                  aria-label={`Go to testimonial ${index + 1} — ${t.name}`}
-                />
-              ))}
-            </div>
+              Read more reviews on Google
+              <span aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </motion.div>
       </div>

@@ -7,26 +7,31 @@ html { overflow-x: hidden; }
 body { overflow-x: hidden; }
 
 :root {
-  --foreground-rgb: 74, 53, 45;        /* brand-deep #4A352D */
+  --foreground-rgb: 122, 92, 62;         /* brand-dark #7A5C3E */
   --background-start-rgb: 250, 245, 239; /* brand-cream #FAF5EF */
-  --background-end-rgb: 250, 245, 239;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 201, 168, 130;   /* brand-gold for dark mode text */
-    --background-start-rgb: 74, 53, 45;
-    --background-end-rgb: 74, 53, 45;
-  }
-}
+/*
+ * There is deliberately no prefers-color-scheme block here. The old one set a
+ * dark background and gold text, but <body> hardcodes light colours, so it
+ * could never take effect — and if it ever had, it would have inverted half
+ * the site. The colour scheme is declared as `light` in layout.tsx.
+ */
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-    to bottom,
-    rgb(var(--background-start-rgb)),
-    rgb(var(--background-end-rgb))
-  );
+  background: rgb(var(--background-start-rgb));
+}
+
+/*
+ * Fraunces variable axes. SOFT rounds the terminals; WONK enables the
+ * alternate glyph forms. Together they are what make the face read handmade
+ * rather than corporate-editorial.
+ */
+.font-display {
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' 40, 'WONK' 1;
+  letter-spacing: -0.015em;
 }
 
 /* Custom scrollbar styles */
@@ -35,13 +40,11 @@ body {
     scrollbar-width: thin;
   }
 
-  /* Brand-colored scrollbar thumb (replaces pink-200) */
   .scrollbar-thumb-brand::-webkit-scrollbar-thumb {
     background-color: #C9A882;
     border-radius: 9999px;
   }
 
-  /* Brand-colored scrollbar track (replaces pink-50) */
   .scrollbar-track-brand::-webkit-scrollbar-track {
     background-color: #FAF5EF;
   }
@@ -50,9 +53,9 @@ body {
     height: 6px;
   }
 
-  /* Focus ring using brand primary */
+  /* Focus ring using the contrast-safe action colour */
   .focus-ring {
-    @apply focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand-action focus:ring-offset-2;
   }
 
   /* Improved tap targets for mobile */
@@ -66,8 +69,26 @@ body {
     scroll-behavior: smooth;
   }
 
-  /* Better text contrast */
+  /*
+   * Horizontal scrollers must not swallow the page's vertical scroll. Without
+   * this, resting the cursor over the gallery stopped the page dead, which
+   * reads as a broken site rather than as a carousel.
+   */
+  .scroll-x-contain {
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+  }
+
   .text-contrast {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

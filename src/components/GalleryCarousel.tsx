@@ -44,7 +44,9 @@ const galleryImages = [
 export default function GalleryCarousel() {
   const [selectedImage, setSelectedImage] = useState<typeof galleryImages[0] | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  // Autoplay starts OFF. A carousel that advances every 3 seconds fights
+  // anyone actually trying to look at the item they stopped on.
+  const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set());
   const carouselRef = useRef<HTMLDivElement>(null);
   const autoPlayInterval = useRef<NodeJS.Timeout | null>(null);
@@ -112,21 +114,22 @@ export default function GalleryCarousel() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          viewport={{ once: true, amount: 0 }}
-          className="text-center mb-12"
+          viewport={{ once: true, amount: 0.15 }}
+          className="text-left mb-10"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-brand-deep mb-4">
+          <h2 className="font-display text-3xl md:text-5xl font-semibold text-brand-deep mb-3">
             Fresh Out of the Oven
           </h2>
+          <span aria-hidden="true" className="block w-16 h-1 rounded-full bg-brand-coral mb-6" />
 
           {/* Auto-play toggle + counter */}
-          <div className="flex justify-center items-center gap-4 mb-6">
+          <div className="flex items-center gap-4 mb-6">
             <button
               onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full text-sm font-medium transition-colors ${
                 isAutoPlaying
-                  ? 'bg-brand-primary text-white'
-                  : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                  ? 'bg-brand-action text-white'
+                  : 'bg-brand-light text-brand-deep hover:bg-brand-gold/40'
               }`}
             >
               {isAutoPlaying ? <PauseIcon className="w-3 h-3" /> : <PlayIcon className="w-3 h-3" />}
@@ -142,8 +145,8 @@ export default function GalleryCarousel() {
                     key={offset}
                     className={`rounded-full transition-all ${
                       isActive
-                        ? 'w-3 h-3 bg-brand-primary'
-                        : 'w-2 h-2 bg-gray-300'
+                        ? 'w-3 h-3 bg-brand-coral'
+                        : 'w-2 h-2 bg-brand-gold/50'
                     }`}
                   />
                 );
@@ -174,7 +177,7 @@ export default function GalleryCarousel() {
 
           <div
             ref={carouselRef}
-            className="flex gap-6 overflow-x-auto scrollbar-hide pb-4 snap-x snap-mandatory"
+            className="flex gap-6 overflow-x-auto scrollbar-hide scroll-x-contain pb-4 snap-x snap-mandatory"
             onScroll={(e: React.UIEvent<HTMLDivElement>) => {
               const scrollLeft = (e.target as HTMLDivElement).scrollLeft;
               setCurrentIndex(Math.round(scrollLeft / (CARD_WIDTH + CARD_GAP)));
@@ -186,7 +189,7 @@ export default function GalleryCarousel() {
                 initial={{ opacity: 0, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.05 }}
-                viewport={{ once: true, amount: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
                 className="relative flex-shrink-0 w-80 h-80 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 snap-start cursor-pointer hover:scale-105"
                 onClick={() => handleImageClick(image)}
                 whileHover={{ scale: 1.02 }}
@@ -194,7 +197,7 @@ export default function GalleryCarousel() {
               >
                 {!loadedImages.has(image.id) && (
                   <div className="absolute inset-0 bg-brand-light animate-pulse flex items-center justify-center">
-                    <div className="text-brand-gold">Loading...</div>
+                    <div className="text-brand-dark text-sm">Loading…</div>
                   </div>
                 )}
                 <Image
@@ -217,10 +220,10 @@ export default function GalleryCarousel() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          viewport={{ once: true, amount: 0 }}
-          className="text-center mt-8"
+          viewport={{ once: true, amount: 0.15 }}
+          className="mt-8"
         >
-          <p className="text-brand-gold text-sm">
+          <p className="text-brand-dark text-sm">
             Click any photo to zoom in
           </p>
         </motion.div>

@@ -5,6 +5,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import ProductPageSchema, { whatsappHref } from '@/components/ProductPageSchema';
+import InfoBanner from '@/components/InfoBanner';
 import { BUSINESS } from '@/lib/business';
 import { menuCategories } from '@/data/menu';
 import { productPages, type ProductPage } from '@/data/products';
@@ -21,22 +22,19 @@ export default function ProductPageLayout({ page }: { page: ProductPage }) {
       <main className="min-h-screen bg-brand-cream">
         <Navigation />
 
-        {/* Info banner — mirrors the homepage so the terms are visible on every entry point */}
-        <div className="fixed top-[56px] left-0 right-0 z-40 bg-brand-deep text-brand-gold text-xs sm:text-sm text-center py-1.5 px-4 flex flex-wrap justify-center gap-x-4 gap-y-0.5">
-          <span>✨ Made fresh to order · 24-hr notice required</span>
-          <span>🚚 Free delivery on orders above ₹1000</span>
-        </div>
+        {/* Mirrors the homepage so the terms are visible on every entry point */}
+        <InfoBanner />
 
-        <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-[130px] pb-16">
+        <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-[130px] pb-24 md:pb-16">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-brand-dark">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-brand-primary underline underline-offset-2">
+                <Link href="/" className="hover:text-brand-action underline underline-offset-2">
                   Home
                 </Link>
               </li>
-              <li aria-hidden="true" className="text-brand-gold">
+              <li aria-hidden="true" className="text-brand-dark">
                 /
               </li>
               <li className="text-brand-deep font-medium" aria-current="page">
@@ -45,7 +43,7 @@ export default function ProductPageLayout({ page }: { page: ProductPage }) {
             </ol>
           </nav>
 
-          <h1 className="text-3xl md:text-5xl font-bold text-brand-deep mb-6">{page.h1}</h1>
+          <h1 className="font-display text-3xl md:text-5xl font-semibold text-brand-deep mb-6">{page.h1}</h1>
 
           {/* The lede answers the query in one paragraph, directly under the H1.
               Extractors weight this position heavily. */}
@@ -56,7 +54,7 @@ export default function ProductPageLayout({ page }: { page: ProductPage }) {
             <section className="mb-12" aria-labelledby="flavours-heading">
               <h2
                 id="flavours-heading"
-                className="text-2xl md:text-3xl font-bold text-brand-deep mb-5"
+                className="font-display text-2xl md:text-3xl font-semibold text-brand-deep mb-5"
               >
                 What&apos;s available
               </h2>
@@ -89,7 +87,7 @@ export default function ProductPageLayout({ page }: { page: ProductPage }) {
           {/* Body sections */}
           {page.sections.map((section) => (
             <section key={section.heading} className="mb-10">
-              <h2 className="text-2xl md:text-3xl font-bold text-brand-deep mb-4">
+              <h2 className="font-display text-2xl md:text-3xl font-semibold text-brand-deep mb-4">
                 {section.heading}
               </h2>
               {section.body.map((para, i) => (
@@ -103,7 +101,7 @@ export default function ProductPageLayout({ page }: { page: ProductPage }) {
           {/* FAQ — plain headings and paragraphs, not an accordion, so the answers
               are in the HTML rather than behind a click. */}
           <section className="mb-12" aria-labelledby="faq-heading">
-            <h2 id="faq-heading" className="text-2xl md:text-3xl font-bold text-brand-deep mb-6">
+            <h2 id="faq-heading" className="font-display text-2xl md:text-3xl font-semibold text-brand-deep mb-6">
               Frequently asked questions
             </h2>
             <dl className="space-y-6">
@@ -118,7 +116,7 @@ export default function ProductPageLayout({ page }: { page: ProductPage }) {
 
           {/* CTA */}
           <section className="bg-brand-light rounded-2xl p-6 sm:p-8 text-center mb-12">
-            <h2 className="text-2xl font-bold text-brand-deep mb-3">Order {page.navLabel}</h2>
+            <h2 className="font-display text-2xl font-semibold text-brand-deep mb-3">Order {page.navLabel}</h2>
             <p className="text-brand-dark mb-6">
               Baked to order with 24 hours notice, from {BUSINESS.address.locality},{' '}
               {BUSINESS.address.city}. Open {BUSINESS.hours.display}.
@@ -127,7 +125,7 @@ export default function ProductPageLayout({ page }: { page: ProductPage }) {
               href={whatsappHref(`Hi Amy! I'd like to order ${page.navLabel}.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-brand-primary text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-brand-dark transition-colors"
+              className="inline-block bg-brand-action text-white px-8 py-3 rounded-full text-lg font-medium min-h-[48px] hover:bg-brand-deep transition-colors focus:outline-none focus:ring-2 focus:ring-brand-action focus:ring-offset-2"
             >
               Order on WhatsApp
             </a>
@@ -141,7 +139,7 @@ export default function ProductPageLayout({ page }: { page: ProductPage }) {
 
           {/* Internal links — gives every product page a route to the others */}
           <section aria-labelledby="more-heading">
-            <h2 id="more-heading" className="text-xl font-bold text-brand-deep mb-4">
+            <h2 id="more-heading" className="font-display text-xl font-semibold text-brand-deep mb-4">
               More from Love, Amy&apos;s
             </h2>
             <ul className="flex flex-wrap gap-3">
@@ -149,7 +147,7 @@ export default function ProductPageLayout({ page }: { page: ProductPage }) {
                 <li key={p.slug}>
                   <Link
                     href={`/${p.slug}/`}
-                    className="inline-block bg-white text-brand-deep rounded-full px-4 py-2 text-sm font-medium shadow-sm hover:text-brand-primary transition-colors"
+                    className="inline-flex items-center min-h-[44px] bg-white text-brand-deep rounded-full px-4 py-2.5 text-sm font-medium shadow-sm hover:text-brand-action transition-colors"
                   >
                     {p.navLabel}
                   </Link>
@@ -158,7 +156,7 @@ export default function ProductPageLayout({ page }: { page: ProductPage }) {
               <li>
                 <Link
                   href="/#menu"
-                  className="inline-block bg-white text-brand-deep rounded-full px-4 py-2 text-sm font-medium shadow-sm hover:text-brand-primary transition-colors"
+                  className="inline-flex items-center min-h-[44px] bg-white text-brand-deep rounded-full px-4 py-2.5 text-sm font-medium shadow-sm hover:text-brand-action transition-colors"
                 >
                   Full menu
                 </Link>

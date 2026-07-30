@@ -18,7 +18,7 @@ export default function LoadingSpinner({ size = 'md', color = 'brand', text }: L
   const colorClasses = {
     pink: 'text-pink-600',
     white: 'text-white',
-    brand: 'text-brand-primary',
+    brand: 'text-brand-action',
   };
 
   return (

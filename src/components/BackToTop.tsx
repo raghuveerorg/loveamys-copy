@@ -35,7 +35,8 @@ export default function BackToTop() {
           exit={{ opacity: 0, scale: 0.8 }}
           transition={{ duration: 0.3, ease: 'easeInOut' }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-50 w-12 h-12 bg-brand-primary hover:bg-brand-dark text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 group"
+          // bottom-24 on mobile so it clears the sticky order bar; bottom-6 above md
+          className="fixed bottom-24 md:bottom-6 right-6 z-50 w-12 h-12 bg-brand-action hover:bg-brand-deep text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-action focus:ring-offset-2 group"
           aria-label="Back to top"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}

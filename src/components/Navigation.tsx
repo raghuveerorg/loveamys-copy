@@ -78,9 +78,15 @@ export default function Navigation() {
   };
 
   return (
+    /*
+      The nav used to be transparent until scroll. That produced a light nav /
+      dark announcement strip / light hero sandwich that read as two separate
+      headers — and it cannot work at all now that the hero is a dark
+      photograph, since the link colour was brand-deep. It is always solid.
+    */
     <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-lg py-2' : 'bg-transparent py-4'
+      className={`fixed w-full z-50 transition-shadow duration-300 bg-white/95 backdrop-blur-sm py-2 ${
+        isScrolled ? 'shadow-md' : 'shadow-sm'
       }`}
       role="navigation"
       aria-label="Main navigation"
@@ -90,7 +96,7 @@ export default function Navigation() {
           {/* Brand Logo */}
           <motion.a
             href={hrefFor('home')}
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 min-h-[44px] py-1"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={(e: React.MouseEvent) => handleNavClick(e, 'home')}
@@ -106,10 +112,13 @@ export default function Navigation() {
               className="h-8 w-auto object-contain"
               priority
             />
-            <span className={`text-xl font-bold transition-colors ${
-              isScrolled ? 'text-brand-primary' : 'text-brand-deep'
-            }`}>
-              Love, Amy's
+            {/*
+              Set in the display face rather than Inter Bold. This is the one
+              element visible at every scroll position, so a sans approximation
+              of the wordmark was undoing the logo everywhere at once.
+            */}
+            <span className="font-display text-xl font-semibold text-brand-deep">
+              Love, Amy&apos;s
             </span>
           </motion.a>
 
@@ -120,13 +129,9 @@ export default function Navigation() {
                 key={link.href}
                 href={link.href}
                 className={`text-lg font-medium transition-all duration-200 relative ${
-                  isScrolled
-                    ? activeSection === link.id
-                      ? 'text-brand-primary'
-                      : 'text-gray-900 hover:text-brand-primary'
-                    : activeSection === link.id
-                      ? 'text-brand-primary'
-                      : 'text-brand-dark hover:text-brand-primary'
+                  activeSection === link.id
+                    ? 'text-brand-action'
+                    : 'text-brand-dark hover:text-brand-action'
                 }`}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -139,7 +144,7 @@ export default function Navigation() {
                 {link.label}
                 {activeSection === link.id && (
                   <motion.div
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-brand-primary"
+                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-brand-coral"
                     layoutId="activeTab"
                     initial={false}
                     transition={{ type: "spring", stiffness: 500, damping: 30 }}
@@ -151,9 +156,7 @@ export default function Navigation() {
 
           {/* Mobile Menu Button */}
           <motion.button
-            className={`md:hidden text-2xl p-2 rounded-lg transition-colors ${
-              isScrolled ? 'text-gray-900 hover:bg-brand-light' : 'text-brand-dark hover:bg-brand-light'
-            }`}
+            className="md:hidden p-2 rounded-lg transition-colors text-brand-deep hover:bg-brand-light min-h-[44px] min-w-[44px] flex items-center justify-center"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
@@ -161,7 +164,13 @@ export default function Navigation() {
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
           >
-            {isMobileMenuOpen ? '✕' : '☰'}
+            {/* SVG rather than the ☰ / ✕ glyphs — those render at a different
+                size and weight on every platform and cannot be styled. */}
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+              {isMobileMenuOpen
+                ? <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                : <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
           </motion.button>
         </div>
       </div>
@@ -185,8 +194,8 @@ export default function Navigation() {
                   href={link.href}
                   className={`block text-lg font-medium py-3 px-4 rounded-lg transition-colors ${
                     activeSection === link.id
-                      ? 'text-brand-primary bg-brand-cream'
-                      : 'text-gray-900 hover:text-brand-primary hover:bg-brand-light'
+                      ? 'text-brand-action bg-brand-cream'
+                      : 'text-brand-deep hover:text-brand-action hover:bg-brand-light'
                   }`}
                   whileHover={{ x: 10 }}
                   onClick={(e: React.MouseEvent) => handleNavClick(e, link.id)}

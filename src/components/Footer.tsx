@@ -17,15 +17,15 @@ const socialLinks: { href: string; label: string; Icon: FaIcon }[] = [
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-deep text-white py-12">
+    <footer className="bg-brand-deep text-white py-12 pb-28 md:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
 
           {/* Brand + Social */}
           <div>
-            <h3 className="text-xl font-bold mb-4">{BUSINESS.name}</h3>
+            <h3 className="font-display text-xl font-semibold mb-4">{BUSINESS.name}</h3>
             <p className="text-brand-gold mb-4">Freshly baked with love, just for you.</p>
-            <div className="flex gap-4">
+            <div className="flex gap-1 -ml-2.5">
               {socialLinks.map(({ href, label, Icon }) => (
                 <a
                   key={href}
@@ -33,7 +33,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="text-brand-gold hover:text-white transition-colors"
+                  className="text-brand-gold hover:text-white transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px] -m-2.5"
                 >
                   <Icon className="w-5 h-5" />
                 </a>
@@ -43,7 +43,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-xl font-bold mb-4">Find Us</h3>
+            <h3 className="font-display text-xl font-semibold mb-4">Find Us</h3>
             <p className="text-brand-gold">
               Email: {BUSINESS.email}<br />
               Phone: {BUSINESS.phone.display}<br />
@@ -55,13 +55,13 @@ export default function Footer() {
           {/* Specialities — site-wide internal links to the product pages, so every
               page (including the homepage) links into them. */}
           <div>
-            <h3 className="text-xl font-bold mb-4">Our Specialities</h3>
+            <h3 className="font-display text-xl font-semibold mb-4">Our Specialities</h3>
             <ul className="space-y-2">
               {productPages.map((page) => (
                 <li key={page.slug}>
                   <Link
                     href={`/${page.slug}/`}
-                    className="text-brand-gold hover:text-white transition-colors"
+                    className="text-brand-gold hover:text-white transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px] -m-2.5"
                   >
                     {page.navLabel}
                   </Link>
@@ -72,15 +72,25 @@ export default function Footer() {
 
           {/* Delivery */}
           <div>
-            <h3 className="text-xl font-bold mb-4">Getting Your Order</h3>
+            <h3 className="font-display text-xl font-semibold mb-4">Getting Your Order</h3>
             <p className="text-brand-gold">
-              🚚 Free delivery on orders above {BUSINESS.delivery.freeAbove}<br />
-              Small delivery fee for orders under {BUSINESS.delivery.freeAbove}
+              Free delivery on orders above {BUSINESS.delivery.freeAbove}<br />
+              Small delivery fee for orders under {BUSINESS.delivery.freeAbove}<br />
+              24 hours&rsquo; notice on every order
+            </p>
+            <p className="mt-4 text-xs text-brand-gold/90">
+              We deliver across Nallagandla, Tellapur, Gopanpally, Gachibowli,
+              Kondapur and Lingampally.
             </p>
           </div>
         </div>
 
         <div className="mt-8 pt-8 border-t border-brand-dark text-center text-brand-gold">
+          <p className="mb-2">
+            <span className="inline-block border border-brand-gold/50 rounded-full px-3 py-1 text-xs">
+              FSSAI registered home bakery
+            </span>
+          </p>
           <p>&copy; {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.</p>
         </div>
       </div>
